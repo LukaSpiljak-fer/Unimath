@@ -499,8 +499,7 @@ img{height:auto}
   header nav a{white-space:nowrap}
   header > div > a[href*="kontakt"]{margin-left:auto;font-size:13.5px !important;padding:9px 16px !important}
   [data-screen-label="Hero"] > div{padding:16px 20px 52px !important;gap:40px !important}
-    [data-screen-label="Hero"] 
-    [data-screen-label="Hero"] .si{font-size:13.5px;padding:6px 12px}
+    [data-screen-label="Hero"] .si{font-size:min(13.5px, calc(4.3vw - 3px));padding:6px 12px;white-space:nowrap}
     [data-screen-label="Hero"] .sk{font-size:clamp(32px,9vw,42px) !important;line-height:1.08 !important;width: 16ch;}
     [data-screen-label="Hero"] .sn{font-size:17px !important;line-height:1.55 !important;max-width:100%}
     [data-screen-label="Hero"] .sz{justify-self:center;width:min(100%,430px)}
