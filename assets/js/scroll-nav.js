@@ -8,10 +8,6 @@
   var isHidden = false;
   var ticking = false;
 
-  function setOffset() {
-    document.documentElement.style.setProperty('--site-header-offset', shell.getBoundingClientRect().height + 'px');
-  }
-
   function showShell() {
     if (isHidden) {
       shell.classList.remove('is-hidden');
@@ -48,14 +44,9 @@
     window.requestAnimationFrame(update);
   }
 
-  setOffset();
   update();
   window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', setOffset);
-  // Visina izbornika se mijenja nakon učitavanja fonta / prelamanja navigacije – prati je
-  if ('ResizeObserver' in window) new ResizeObserver(setOffset).observe(shell);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(setOffset);
-  window.addEventListener('load', function () { setOffset(); update(); });
+  window.addEventListener('load', update);
   // iOS nakon refresha/vraćanja scrolla ne mora poslati zadnji scroll event
   window.addEventListener('pageshow', update);
   window.addEventListener('scrollend', update);
