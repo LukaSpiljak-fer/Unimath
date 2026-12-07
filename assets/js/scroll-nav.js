@@ -1,14 +1,13 @@
 (function () {
   'use strict';
 
-  // Desktop: izbornik je sticky, skriva se pri scrollu prema dolje i vraća pri scrollu prema gore.
-  // Mobitel (<= 860px): izbornik je običan dio stranice (vidi style.css) pa ova skripta ne radi ništa.
+  // Izbornik je sticky (style.css): skriva se pri scrollu prema dolje, vraća pri scrollu prema gore,
+  // a blizu vrha stranice uvijek je vidljiv.
 
   var shell = document.querySelector('.s1');
   if (!shell) return;
 
-  var desktop = window.matchMedia('(min-width: 861px)');
-  var lastScrollY = 0;
+  var lastScrollY = window.scrollY || 0;
   var ticking = false;
 
   function setHidden(hidden) {
@@ -17,11 +16,6 @@
 
   function update() {
     ticking = false;
-    if (!desktop.matches) {
-      setHidden(false);
-      return;
-    }
-
     var y = window.scrollY || 0;
     if (y <= shell.offsetHeight) {
       setHidden(false);
@@ -39,9 +33,8 @@
     window.requestAnimationFrame(update);
   }
 
-  lastScrollY = window.scrollY || 0;
   update();
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('pageshow', update);
-  if (desktop.addEventListener) desktop.addEventListener('change', update);
+  window.addEventListener('scrollend', update);
 })();
