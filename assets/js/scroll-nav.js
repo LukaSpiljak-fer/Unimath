@@ -9,7 +9,7 @@
   var ticking = false;
 
   function setOffset() {
-    document.documentElement.style.setProperty('--site-header-offset', shell.offsetHeight + 'px');
+    document.documentElement.style.setProperty('--site-header-offset', shell.getBoundingClientRect().height + 'px');
   }
 
   function showShell() {
@@ -29,7 +29,8 @@
   function update() {
     var currentY = window.scrollY || window.pageYOffset || 0;
 
-    if (currentY <= 8) {
+    // Blizu vrha izbornik je uvijek vidljiv (i nakon refresha / vraćanja scrolla)
+    if (currentY <= shell.offsetHeight) {
       showShell();
     } else if (currentY > lastScrollY + 4) {
       hideShell();
@@ -51,5 +52,11 @@
   update();
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', setOffset);
-  window.addEventListener('load', setOffset);
+  // Visina izbornika se mijenja nakon učitavanja fonta / prelamanja navigacije – prati je
+  if ('ResizeObserver' in window) new ResizeObserver(setOffset).observe(shell);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(setOffset);
+  window.addEventListener('load', function () { setOffset(); update(); });
+  // iOS nakon refresha/vraćanja scrolla ne mora poslati zadnji scroll event
+  window.addEventListener('pageshow', update);
+  window.addEventListener('scrollend', update);
 })();
