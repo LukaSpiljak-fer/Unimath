@@ -490,6 +490,9 @@ img{height:auto}
    .mq-grid / .mq-heroblob replace the original [style*="..."] selectors,
    which could not survive lifting inline styles into classes. */
 @media (max-width:860px){
+  /* Mobitel: izbornik je običan dio stranice (nije sticky ni fixed) pa nikad ne može
+     prekriti sadržaj – ni nakon iOS pull-to-refresha ni vraćanja scrolla. */
+  .s1.s1,.s1.s1.is-hidden{position:relative;transform:none;transition:none;will-change:auto}
   .mq-grid{grid-template-columns:1fr !important}
   [data-screen-label="Brojke"] > div{grid-template-columns:1fr 1fr !important;padding:28px 20px !important}
   h1{font-size:clamp(32px,9vw,42px) !important;letter-spacing:-1px !important}
